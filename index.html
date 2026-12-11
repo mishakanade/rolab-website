@@ -129,6 +129,16 @@ textarea{min-height:140px;resize:vertical}
 .done-box{max-width:720px}
 .code{font-family:Unbounded,sans-serif;font-size:clamp(32px,6vw,44px);letter-spacing:.04em;margin:8px 0;white-space:nowrap}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+/* ai helper */
+.ai{border:1px dashed var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:12px;background:var(--bg)}
+.ai .note{margin:0}
+.ai-out{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:12px}
+.ai-out h4{margin:0 0 4px;font-size:14px;color:var(--mut);font-weight:600}
+.ai-out .calm{white-space:pre-wrap;background:var(--soft);border-radius:12px;padding:10px 12px;margin:0}
+.ai-out ul{margin:0;padding-left:20px}
+.ai-out .urgent{border:2px solid var(--acc);background:var(--acc2);border-radius:12px;padding:10px 12px;font-weight:600}
+.ai-dis{font-size:13px;color:var(--mut);margin:0}
+.ai-busy{color:var(--mut)}
 /* track */
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:18px 0}
 .steps div{border-top:4px solid var(--line);padding-top:8px;font-size:14px;color:var(--mut)}
@@ -257,6 +267,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <label class="f"><span data-i="f_cat"></span><select id="wCat"></select></label>
       <label class="f"><span data-i="f_subject"></span><input type="text" id="wTitle" maxlength="120"></label>
       <label class="f"><span data-i="f_text"></span><textarea id="wText" maxlength="2000"></textarea><span class="note" data-i="f_nopd"></span></label>
+      <div class="ai" id="aiBox">
+        <div class="row"><button class="btn" type="button" id="aiBtn"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1.5l1.7 4.8 4.8 1.7-4.8 1.7L9 14.5l-1.7-4.8L2.5 8l4.8-1.7z" fill="currentColor"/></svg><span data-i="ai_btn"></span></button><span class="note" data-i="ai_hint"></span></div>
+        <div id="aiOut" class="ai-out" hidden aria-live="polite"></div>
+      </div>
       <label class="tog"><input type="checkbox" id="wAnon"><span><b data-i="f_anon"></b><small data-i="f_anon_d"></small></span></label>
       <p class="err" id="wErr" hidden></p>
       <div class="row"><button class="btn pri" type="submit" data-i="f_send"></button><span class="note" id="wWho"></span></div>
@@ -350,12 +364,13 @@ act_write:'Написать обращение',act_write_d:'Жалоба или
 help_now:'Нужна помощь прямо сейчас?',help_line:'телефон доверия для детей и молодёжи, бесплатно.',top_ideas:'Популярные идеи',all_ideas:'Все идеи',latest_news:'Новости школы',all_news:'Все новости',
 w_title:'Написать обращение',w_sub:'Жалобу видит только администрация. Идея появится в общем списке, за неё смогут голосовать.',t_complaint:'Жалоба или проблема',t_complaint_d:'Видит только администрация',t_idea:'Идея',t_idea_d:'Публикуется в общем списке',
 f_cat:'Категория',f_subject:'Коротко, о чём',f_text:'Что случилось или что предлагаешь',f_anon:'Отправить анонимно',f_anon_d:'Администрация не увидит твоё имя. Код для проверки ответа будет только у тебя.',f_send:'Отправить',f_need_login:'Чтобы отправить, войди или создай аккаунт.',f_fill:'Заполни тему и текст.',f_nopd:'Не пиши настоящие телефоны, адреса и фамилии.',f_as:'Отправляешь как',
+ai_btn:'Помощь AI',ai_hint:'AI предложит категорию, спокойную формулировку и куда ещё можно обратиться. Это программа, а не человек.',ai_busy:'AI читает текст…',ai_short:'Сначала напиши хотя бы пару предложений о том, что случилось.',ai_na:'AI-помощник сейчас недоступен. Обращение можно отправить и без него.',ai_fail:'Не получилось получить ответ AI. Попробуй ещё раз чуть позже.',ai_cat:'Подходящая категория',ai_calm:'Спокойная формулировка',ai_where:'Куда ещё можно обратиться',ai_use_cat:'Взять категорию и тему',ai_use_text:'Заменить мой текст',ai_undo:'Вернуть мой текст',ai_urgent:'Если тебе или кому-то угрожает опасность прямо сейчас, звони 112. Поговорить анонимно и бесплатно можно по номеру 150.',ai_off:'Похоже, это не про школу. Помощник подсказывает только по школьным обращениям.',ai_dis:'Ответ сгенерирован AI и может содержать ошибки.',ai_x_psych:'Школьный психолог',ai_x_curator:'Твой куратор',ai_x_med:'Медпункт',ai_x_teachers:'Кафедра предмета',ai_x_150:'Телефон доверия 150 (бесплатно, анонимно)',ai_x_111:'Служба 111 (семья и права детей)',ai_x_112:'112, экстренные службы',
 sent_t:'Обращение отправлено',sent_idea:'Идея опубликована в общем списке.',sent_compl:'Обращение получила администрация.',sent_code:'Твой код:',sent_hint:'Сохрани код: по нему можно проверить статус и ответ.',copy:'Скопировать код',copied:'Скопировано',check:'Проверить',write_more:'Написать ещё',
 c_study:'Учёба',c_food:'Питание',c_bullying:'Буллинг',c_building:'Здание и чистота',c_ideas:'Идеи',c_clubs:'Кружки',
 s_new:'Получено',s_review:'На рассмотрении',s_accepted:'Принято',s_done:'Сделано',
 ideas_t:'Идеи',ideas_sub:'Предложения учеников, учителей и родителей. Чтобы проголосовать, нужно войти.',sort_top:'Популярные',sort_new:'Новые',all:'Все',vote:'за',no_ideas:'В этой категории пока нет идей.',
 news_t:'Новости школы',news_sub:'Публикует администрация.',add_news:'Добавить новость',n_title:'Заголовок',n_text:'Текст',publish:'Опубликовать',news_hint:'Новости добавляет администрация. В прототипе включи режим администратора в аккаунте.',
-contacts_t:'Полезные контакты',contacts_sub:'К кому и куда можно обратиться.',sample_note:'Школьные контакты здесь примеры для прототипа, не настоящие. Номера 150, 111 и 112 настоящие.',
+contacts_t:'Полезные контакты',contacts_sub:'К кому и куда можно обратиться.',sample_note:'Кабинеты и часы школьных служб здесь примерные. Номера телефонов школы уточняй у своего куратора. Номера 150, 111 и 112 настоящие.',
 g_hotline:'Телефоны доверия',g_psych:'Психологи',g_curators:'Кураторы',g_med:'Медпункт',g_teachers:'Учителя кафедр',
 ai_soon:'Скоро: помощник, который ответит на вопросы о кружках и поможет сортировать обращения.',
 track_t:'Статус обращения',track_sub:'Введи код, который получил при отправке.',sample_code_hint:'Пример кода: AB-2048',track_none:'Обращение с таким кодом не найдено.',my_posts:'Мои обращения',mine_empty:'Войди, чтобы видеть свои обращения.',mine_none:'Пока нет обращений.',
@@ -370,12 +385,13 @@ act_write:'Write a request',act_write_d:'A complaint or problem, only the admini
 help_now:'Need help right now?',help_line:'free helpline for children and young people.',top_ideas:'Popular ideas',all_ideas:'All ideas',latest_news:'School news',all_news:'All news',
 w_title:'Write a request',w_sub:'Only the administration sees a complaint. An idea appears in the public list where people can vote for it.',t_complaint:'Complaint or problem',t_complaint_d:'Only the administration sees it',t_idea:'Idea',t_idea_d:'Published in the public list',
 f_cat:'Category',f_subject:'In short, what is it about',f_text:'What happened or what do you suggest',f_anon:'Send anonymously',f_anon_d:'The administration will not see your name. Only you get the code to check the reply.',f_send:'Send',f_need_login:'Log in or create an account to send.',f_fill:'Fill in the subject and text.',f_nopd:'Do not write real phone numbers, addresses or surnames.',f_as:'Sending as',
+ai_btn:'AI help',ai_hint:'AI suggests a category, calmer wording and where else to turn. It is a program, not a person.',ai_busy:'AI is reading…',ai_short:'First write at least a couple of sentences about what happened.',ai_na:'The AI helper is not available right now. You can send the request without it.',ai_fail:'Could not get an AI answer. Please try again a bit later.',ai_cat:'Suggested category',ai_calm:'Calmer wording',ai_where:'Where else to turn',ai_use_cat:'Use category and subject',ai_use_text:'Replace my text',ai_undo:'Restore my text',ai_urgent:'If you or someone else is in danger right now, call 112. To talk anonymously for free, call 150.',ai_off:'This does not seem to be about school. The helper only works with school requests.',ai_dis:'This answer was generated by AI and may contain mistakes.',ai_x_psych:'School psychologist',ai_x_curator:'Your curator',ai_x_med:'Medical room',ai_x_teachers:'Subject department',ai_x_150:'Helpline 150 (free, anonymous)',ai_x_111:'Service 111 (family and child rights)',ai_x_112:'112, emergency services',
 sent_t:'Request sent',sent_idea:'Your idea is published in the public list.',sent_compl:'The administration has received your request.',sent_code:'Your code:',sent_hint:'Keep the code: use it to check the status and reply.',copy:'Copy code',copied:'Copied',check:'Check',write_more:'Write another',
 c_study:'Studies',c_food:'Food',c_bullying:'Bullying',c_building:'Building and cleanliness',c_ideas:'Ideas',c_clubs:'Clubs',
 s_new:'Received',s_review:'Under review',s_accepted:'Accepted',s_done:'Done',
 ideas_t:'Ideas',ideas_sub:'Suggestions from students, teachers and parents. Log in to vote.',sort_top:'Popular',sort_new:'Newest',all:'All',vote:'votes',no_ideas:'No ideas in this category yet.',
 news_t:'School news',news_sub:'Posted by the administration.',add_news:'Add news',n_title:'Headline',n_text:'Text',publish:'Publish',news_hint:'The administration adds news. In this prototype, turn on admin mode in your account.',
-contacts_t:'Useful contacts',contacts_sub:'Who to go to and where.',sample_note:'School contacts here are examples for the prototype, not real. Numbers 150, 111 and 112 are real.',
+contacts_t:'Useful contacts',contacts_sub:'Who to go to and where.',sample_note:'Rooms and hours of school services here are approximate. Ask your curator for school phone numbers. Numbers 150, 111 and 112 are real.',
 g_hotline:'Helplines',g_psych:'Psychologists',g_curators:'Class curators',g_med:'Medical room',g_teachers:'Department teachers',
 ai_soon:'Coming soon: an assistant that answers questions about clubs and helps sort requests.',
 track_t:'Request status',track_sub:'Enter the code you got when sending.',sample_code_hint:'Sample code: AB-2048',track_none:'No request with this code.',my_posts:'My requests',mine_empty:'Log in to see your requests.',mine_none:'No requests yet.',
@@ -390,12 +406,13 @@ act_write:'Өтініш жазу',act_write_d:'Шағым немесе мәсе�
 help_now:'Дәл қазір көмек керек пе?',help_line:'балалар мен жастарға арналған тегін сенім телефоны.',top_ideas:'Танымал идеялар',all_ideas:'Барлық идеялар',latest_news:'Мектеп жаңалықтары',all_news:'Барлық жаңалықтар',
 w_title:'Өтініш жазу',w_sub:'Шағымды тек әкімшілік көреді. Идея жалпы тізімде шығады, оған дауыс беруге болады.',t_complaint:'Шағым немесе мәселе',t_complaint_d:'Тек әкімшілік көреді',t_idea:'Идея',t_idea_d:'Жалпы тізімде жарияланады',
 f_cat:'Санат',f_subject:'Қысқаша, не туралы',f_text:'Не болды немесе не ұсынасың',f_anon:'Жасырын жіберу',f_anon_d:'Әкімшілік атыңды көрмейді. Жауапты тексеретін код тек сенде болады.',f_send:'Жіберу',f_need_login:'Жіберу үшін кір немесе аккаунт аш.',f_fill:'Тақырып пен мәтінді толтыр.',f_nopd:'Нақты телефон, мекенжай және тегіңді жазба.',f_as:'Жіберуші',
+ai_btn:'AI көмегі',ai_hint:'AI санатты, сабырлы тұжырымды және тағы қайда жүгінуге болатынын ұсынады. Бұл адам емес, бағдарлама.',ai_busy:'AI мәтінді оқып жатыр…',ai_short:'Алдымен не болғаны туралы кемінде екі сөйлем жаз.',ai_na:'AI көмекшісі қазір қолжетімсіз. Өтінішті онсыз да жіберуге болады.',ai_fail:'AI жауабын алу мүмкін болмады. Сәл кейінірек қайталап көр.',ai_cat:'Лайықты санат',ai_calm:'Сабырлы тұжырым',ai_where:'Тағы қайда жүгінуге болады',ai_use_cat:'Санат пен тақырыпты алу',ai_use_text:'Мәтінімді ауыстыру',ai_undo:'Мәтінімді қайтару',ai_urgent:'Егер саған немесе біреуге дәл қазір қауіп төнсе, 112-ге қоңырау шал. Анонимді әрі тегін сөйлесу үшін 150 нөмірі бар.',ai_off:'Бұл мектеп туралы емес сияқты. Көмекші тек мектеп өтініштері бойынша кеңес береді.',ai_dis:'Жауапты AI жасаған, қателер болуы мүмкін.',ai_x_psych:'Мектеп психологы',ai_x_curator:'Сенің кураторың',ai_x_med:'Медпункт',ai_x_teachers:'Пән кафедрасы',ai_x_150:'Сенім телефоны 150 (тегін, анонимді)',ai_x_111:'111 қызметі (отбасы және бала құқықтары)',ai_x_112:'112, шұғыл қызметтер',
 sent_t:'Өтініш жіберілді',sent_idea:'Идея жалпы тізімде жарияланды.',sent_compl:'Өтінішті әкімшілік алды.',sent_code:'Сенің кодың:',sent_hint:'Кодты сақта: ол арқылы мәртебе мен жауапты тексеруге болады.',copy:'Кодты көшіру',copied:'Көшірілді',check:'Тексеру',write_more:'Тағы жазу',
 c_study:'Оқу',c_food:'Тамақтану',c_bullying:'Буллинг',c_building:'Ғимарат және тазалық',c_ideas:'Идеялар',c_clubs:'Үйірмелер',
 s_new:'Алынды',s_review:'Қаралуда',s_accepted:'Мақұлданды',s_done:'Орындалды',
 ideas_t:'Идеялар',ideas_sub:'Оқушылардың, мұғалімдердің және ата-аналардың ұсыныстары. Дауыс беру үшін кіру керек.',sort_top:'Танымал',sort_new:'Жаңа',all:'Барлығы',vote:'дауыс',no_ideas:'Бұл санатта әзірге идея жоқ.',
 news_t:'Мектеп жаңалықтары',news_sub:'Әкімшілік жариялайды.',add_news:'Жаңалық қосу',n_title:'Тақырып',n_text:'Мәтін',publish:'Жариялау',news_hint:'Жаңалықты әкімшілік қосады. Прототипте аккаунтта әкімші режимін қос.',
-contacts_t:'Пайдалы байланыстар',contacts_sub:'Кімге және қайда жүгінуге болады.',sample_note:'Мұндағы мектеп байланыстары прототипке арналған мысалдар, нақты емес. 150, 111 және 112 нөмірлері нақты.',
+contacts_t:'Пайдалы байланыстар',contacts_sub:'Кімге және қайда жүгінуге болады.',sample_note:'Мұндағы мектеп қызметтерінің кабинеттері мен уақыты шамамен берілген. Мектеп телефондарын кураторыңнан сұра. 150, 111 және 112 нөмірлері нақты.',
 g_hotline:'Сенім телефондары',g_psych:'Психологтар',g_curators:'Кураторлар',g_med:'Медпункт',g_teachers:'Кафедра мұғалімдері',
 ai_soon:'Жақында: үйірмелер туралы сұрақтарға жауап беріп, өтініштерді сұрыптауға көмектесетін көмекші.',
 track_t:'Өтініш мәртебесі',track_sub:'Жіберген кезде алған кодты енгіз.',sample_code_hint:'Мысал код: AB-2048',track_none:'Мұндай кодпен өтініш табылмады.',my_posts:'Менің өтініштерім',mine_empty:'Өтініштеріңді көру үшін кір.',mine_none:'Әзірге өтініш жоқ.',
@@ -445,10 +462,10 @@ const NEWS_SEED=[
 const P=(ru,en,kz)=>({ru,en,kz});
 const CONTACTS=[
 {g:'hotline',real:true,items:[{n:P('Телефон доверия для детей и молодёжи','Helpline for children and young people','Балалар мен жастарға арналған сенім телефоны'),w:P('бесплатно','free','тегін'),p:'150'},{n:P('Контакт-центр по вопросам семьи и защиты прав детей','Contact centre for family and child rights','Отбасы және бала құқықтары жөніндегі байланыс орталығы'),w:P('бесплатно','free','тегін'),p:'111'},{n:P('Экстренные службы','Emergency services','Шұғыл қызметтер'),w:P('при опасности для жизни','if life is in danger','өмірге қауіп төнсе'),p:'112'}]},
-{g:'psych',items:[{n:P('Школьный психолог, 7–9 классы','School psychologist, grades 7–9','Мектеп психологы, 7–9 сыныптар'),w:P('Каб. 105 · Пн–Пт 9:00–17:00','Room 105 · Mon–Fri 9:00–17:00','105 каб. · Дс–Жм 9:00–17:00'),p:'+7 700 000 00 01'},{n:P('Школьный психолог, 10–12 классы','School psychologist, grades 10–12','Мектеп психологы, 10–12 сыныптар'),w:P('Каб. 107 · Пн–Пт 10:00–18:00','Room 107 · Mon–Fri 10:00–18:00','107 каб. · Дс–Жм 10:00–18:00'),p:'+7 700 000 00 02'}]},
-{g:'curators',items:[{n:P('Кураторы 7–8 классов','Curators, grades 7–8','7–8 сынып кураторлары'),w:P('Учительская, 2 этаж','Staff room, 2nd floor','Мұғалімдер бөлмесі, 2-қабат'),p:'+7 700 000 00 03'},{n:P('Кураторы 9–10 классов','Curators, grades 9–10','9–10 сынып кураторлары'),w:P('Каб. 214','Room 214','214 каб.'),p:'+7 700 000 00 04'},{n:P('Кураторы 11–12 классов','Curators, grades 11–12','11–12 сынып кураторлары'),w:P('Каб. 318','Room 318','318 каб.'),p:'+7 700 000 00 05'}]},
-{g:'med',items:[{n:P('Медпункт','Medical room','Медпункт'),w:P('1 этаж, рядом со столовой · 8:00–18:00','1st floor, next to the canteen · 8:00–18:00','1-қабат, асхананың жанында · 8:00–18:00'),p:'+7 700 000 00 06'}]},
-{g:'teachers',items:[{n:P('Кафедра математики','Mathematics department','Математика кафедрасы'),w:P('Каб. 301','Room 301','301 каб.'),p:'+7 700 000 00 07'},{n:P('Кафедра естественных наук','Science department','Жаратылыстану кафедрасы'),w:P('Каб. 220','Room 220','220 каб.'),p:'+7 700 000 00 08'},{n:P('Кафедра языков','Languages department','Тілдер кафедрасы'),w:P('Каб. 110','Room 110','110 каб.'),p:'+7 700 000 00 09'},{n:P('Кафедра информатики','Computer science department','Информатика кафедрасы'),w:P('Каб. 405','Room 405','405 каб.'),p:'+7 700 000 00 10'},{n:P('Кафедра гуманитарных наук','Humanities department','Гуманитарлық ғылымдар кафедрасы'),w:P('Каб. 312','Room 312','312 каб.'),p:'+7 700 000 00 11'}]}
+{g:'psych',items:[{n:P('Школьный психолог, 7–9 классы','School psychologist, grades 7–9','Мектеп психологы, 7–9 сыныптар'),w:P('Каб. 105 · Пн–Пт 9:00–17:00','Room 105 · Mon–Fri 9:00–17:00','105 каб. · Дс–Жм 9:00–17:00'),p:''},{n:P('Школьный психолог, 10–12 классы','School psychologist, grades 10–12','Мектеп психологы, 10–12 сыныптар'),w:P('Каб. 107 · Пн–Пт 10:00–18:00','Room 107 · Mon–Fri 10:00–18:00','107 каб. · Дс–Жм 10:00–18:00'),p:''}]},
+{g:'curators',items:[{n:P('Кураторы 7–8 классов','Curators, grades 7–8','7–8 сынып кураторлары'),w:P('Учительская, 2 этаж','Staff room, 2nd floor','Мұғалімдер бөлмесі, 2-қабат'),p:''},{n:P('Кураторы 9–10 классов','Curators, grades 9–10','9–10 сынып кураторлары'),w:P('Каб. 214','Room 214','214 каб.'),p:''},{n:P('Кураторы 11–12 классов','Curators, grades 11–12','11–12 сынып кураторлары'),w:P('Каб. 318','Room 318','318 каб.'),p:''}]},
+{g:'med',items:[{n:P('Медпункт','Medical room','Медпункт'),w:P('1 этаж, рядом со столовой · 8:00–18:00','1st floor, next to the canteen · 8:00–18:00','1-қабат, асхананың жанында · 8:00–18:00'),p:''}]},
+{g:'teachers',items:[{n:P('Кафедра математики','Mathematics department','Математика кафедрасы'),w:P('Каб. 301','Room 301','301 каб.'),p:''},{n:P('Кафедра естественных наук','Science department','Жаратылыстану кафедрасы'),w:P('Каб. 220','Room 220','220 каб.'),p:''},{n:P('Кафедра языков','Languages department','Тілдер кафедрасы'),w:P('Каб. 110','Room 110','110 каб.'),p:''},{n:P('Кафедра информатики','Computer science department','Информатика кафедрасы'),w:P('Каб. 405','Room 405','405 каб.'),p:''},{n:P('Кафедра гуманитарных наук','Humanities department','Гуманитарлық ғылымдар кафедрасы'),w:P('Каб. 312','Room 312','312 каб.'),p:''}]}
 ];
 
 let users=store.get('gs_users',[]);
@@ -499,7 +516,7 @@ function renderIdeas(){
 }
 function renderNews(){$('#nList').innerHTML=[...news].sort((a,b)=>b.date-a.date).map(newsHTML).join('')}
 function renderContacts(){
-  $('#cList').innerHTML=CONTACTS.map(g=>`<div class="cg${g.real?' real':''}"><h3>${esc(t('g_'+g.g))}</h3>${g.items.map(i=>`<div class="ci"><b>${esc(tx(i.n))}</b><span class="ph">${esc(i.p)}</span>${tx(i.w)?`<div class="cw">${esc(tx(i.w))}</div>`:''}</div>`).join('')}</div>`).join('');
+  $('#cList').innerHTML=CONTACTS.map(g=>`<div class="cg${g.real?' real':''}"><h3>${esc(t('g_'+g.g))}</h3>${g.items.map(i=>`<div class="ci"><b>${esc(tx(i.n))}</b>${i.p?`<span class="ph">${esc(i.p)}</span>`:''}${tx(i.w)?`<div class="cw">${esc(tx(i.w))}</div>`:''}</div>`).join('')}</div>`).join('');
 }
 function msgHTML(r){
   const who=r.from==='admin'?t('adm_name'):t('sys_name');
@@ -605,7 +622,7 @@ $('#wForm').addEventListener('submit',e=>{
   const kind=$('#wForm').querySelector('[name=kind]:checked').value;const anon=$('#wAnon').checked;const now=Date.now();
   const p={id:'p'+now.toString(36),code:mkCode(),kind,cat:$('#wCat').value,title,text,anon,uid:m.id,name:anon?null:m.nick,status:'new',created:now,base:0,votes:[],replies:[{from:'system',t:now,text:'@auto'}]};
   posts.push(p);save();lastCode=p.code;
-  $('#wTitle').value='';$('#wText').value='';
+  $('#wTitle').value='';$('#wText').value='';aiReset();
   $('#wForm').hidden=true;$('#wDone').hidden=false;$('#wCode').textContent=p.code;
   $('#wDoneKind').textContent=kind==='idea'?t('sent_idea'):t('sent_compl');$('#copyCode').textContent=t('copy');
   renderHome();renderIdeas();renderTrack();renderAdmin();
@@ -613,6 +630,72 @@ $('#wForm').addEventListener('submit',e=>{
 $('#tForm').addEventListener('submit',e=>{e.preventDefault();trackCode=$('#tCode').value.trim().toUpperCase();renderTrack()});
 $('#nForm').addEventListener('submit',e=>{e.preventDefault();const ti=$('#nTitle').value.trim(),tt=$('#nText').value.trim();if(!ti||!tt)return;
   news.push({id:'n'+Date.now().toString(36),date:Date.now(),title:ti,text:tt});$('#nTitle').value='';$('#nText').value='';save();renderNews();renderHome()});
+
+/* AI helper: suggests category, calmer wording, where to turn */
+const AI_CATS=['study','food','bullying','building','ideas','clubs'];
+const AI_WHERE=['psych','curator','med','teachers','150','111','112'];
+const LANG_NAME={ru:'русском',en:'английском',kz:'казахском'};
+let aiPrev=null,aiRun=0;
+const aiOut=()=>$('#aiOut');
+function aiReset(){aiPrev=null;aiRun++;const o=aiOut();o.hidden=true;o.textContent='';$('#aiBtn').disabled=false}
+function aiMsg(k,cls){const o=aiOut();o.hidden=false;o.innerHTML='';const p=document.createElement('p');p.className=cls||'note';p.style.margin='0';p.textContent=t(k);o.append(p)}
+function aiPrompt(title,text,kind){
+ return `Ты помощник-программа на школьном сайте обращений «Голос школы» (школа НИШ, Казахстан). Ты не человек и не представляешься человеком, не обещаешь ответа от администрации и не задаёшь вопросов.
+Ученик, учитель или родитель пишет ${kind==='idea'?'идею для школы':'обращение администрации'}. Помоги оформить его.
+Верни ТОЛЬКО JSON без пояснений:
+{"category":"одно из: study (учёба), food (питание), bullying (буллинг, травля, оскорбления, угрозы), building (здание и чистота), ideas (идея или предложение), clubs (кружки)",
+"title":"короткая тема до 70 символов",
+"calm":"тот же смысл, переписанный спокойно, вежливо и по делу: без мата, оскорблений и КАПСА, от первого лица, все факты сохранены. Убери имена, фамилии, телефоны, адреса и другие личные данные: замени их на «ученик», «учитель» и т.п.",
+"where":["0–3 ключа из: psych (школьный психолог), curator (куратор), med (медпункт), teachers (кафедра предмета), 150 (телефон доверия для детей), 111 (семья и права детей), 112 (экстренные службы)"],
+"urgent":true только если есть угроза жизни или здоровью, насилие или мысли о самоповреждении, иначе false,
+"off_topic":true если текст бессмысленный или не про школу и школьную жизнь, иначе false}
+Правила: при буллинге всегда добавь psych и 150. При плохом самочувствии добавь med. При urgent добавь 112 и 150. Поля title и calm пиши на ${LANG_NAME[lang]||'русском'} языке. Если off_topic, оставь calm пустым.
+Тема: ${title||'(нет)'}
+Текст: ${text}`}
+function aiParse(r){
+ if(r&&typeof r==='object'&&!Array.isArray(r)&&!('text' in r&&Object.keys(r).length<=2))return r;
+ const s=typeof r==='string'?r:(r&&r.text)||'';const m=s.match(/\{[\s\S]*\}/);if(!m)throw new Error('no json');return JSON.parse(m[0])}
+async function aiHelp(){
+ const title=$('#wTitle').value.trim(),text=$('#wText').value.trim();
+ if(text.replace(/\s+/g,' ').length<15){aiMsg('ai_short','err');return}
+ const run=++aiRun;const btn=$('#aiBtn');btn.disabled=true;aiMsg('ai_busy','ai-busy');
+ try{
+  const sample=window.claude?await window.claude.use('sample'):null;
+  if(run!==aiRun)return;
+  if(!sample){aiMsg('ai_na');return}
+  const kind=$('#wForm').querySelector('[name=kind]:checked').value;
+  const prompt=aiPrompt(title.slice(0,200),text.slice(0,2000),kind);
+  let r;
+  try{r=sample.json?await sample.json(prompt,{modelTier:'quick'}):null;r=aiParse(r)}
+  catch(e1){if(e1&&e1.code==='not_granted'||e1&&e1.code==='rate_limited')throw e1;r=aiParse(await sample(prompt,{modelTier:'quick'}))}
+  if(run!==aiRun)return;
+  aiShow(r,text);
+ }catch(e){if(run!==aiRun)return;aiMsg(e&&e.code==='not_granted'?'ai_na':'ai_fail')}
+ finally{if(run===aiRun)btn.disabled=false}
+}
+function aiShow(r,orig){
+ const o=aiOut();o.hidden=false;o.innerHTML='';
+ const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+ const where=(Array.isArray(r.where)?r.where:[]).map(String).filter(k=>AI_WHERE.includes(k));
+ if(r.urgent){['112','150'].forEach(k=>{if(!where.includes(k))where.push(k)})}
+ const cat=AI_CATS.includes(r.category)?r.category:null;
+ if(cat==='bullying'){['psych','150'].forEach(k=>{if(!where.includes(k))where.push(k)})}
+ if(r.urgent)o.append(el('div','urgent',t('ai_urgent')));
+ if(r.off_topic){o.append(el('p','note',t('ai_off')));o.append(el('p','ai-dis',t('ai_dis')));return}
+ if(cat){const d=el('div');d.append(el('h4',null,t('ai_cat')));const row=el('div','row');row.append(el('span','chip',t('c_'+cat)));
+  const tt=String(r.title||'').slice(0,120);if(tt)row.append(el('span',null,'«'+tt+'»'));
+  const b=el('button','btn sm',t('ai_use_cat'));b.type='button';b.onclick=()=>{$('#wCat').value=cat;if(tt&&!$('#wTitle').value.trim())$('#wTitle').value=tt;if(cat==='ideas'){$('#wForm').querySelector('[name=kind][value=idea]').checked=true;$('#wCat').value='ideas'}b.disabled=true};
+  row.append(b);d.append(row);o.append(d)}
+ const calm=String(r.calm||'').trim().slice(0,2000);
+ if(calm){const d=el('div');d.append(el('h4',null,t('ai_calm')));d.append(el('p','calm',calm));const row=el('div','row');row.style.marginTop='8px';
+  const b=el('button','btn sm',t('ai_use_text'));b.type='button';
+  b.onclick=()=>{if(b.dataset.on){$('#wText').value=aiPrev??orig;b.textContent=t('ai_use_text');delete b.dataset.on}else{aiPrev=$('#wText').value;$('#wText').value=calm;b.textContent=t('ai_undo');b.dataset.on='1'}};
+  row.append(b);d.append(row);o.append(d)}
+ if(where.length){const d=el('div');d.append(el('h4',null,t('ai_where')));const ul=el('ul');where.forEach(k=>ul.append(el('li',null,t('ai_x_'+k))));d.append(ul);
+  const a=el('a',null,t('nav_contacts'));a.href='#contacts';d.append(a);o.append(d)}
+ o.append(el('p','ai-dis',t('ai_dis')));
+}
+$('#aiBtn').addEventListener('click',aiHelp);
 
 /* windows of the drawn school */
 {let s='';const lit=[1,4,6,9,13,15,18,22];let k=0;
