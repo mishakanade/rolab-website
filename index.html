@@ -56,27 +56,30 @@ nav a.on{color:var(--blue);background:var(--soft);color:var(--link)}
 .hero{background:var(--blue);color:var(--bink)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,56px);align-items:end}
 .hero p.lead{font-size:18px;max-width:34em;margin:16px 0 24px;color:#dfe6ff}
-.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.act{display:block;text-decoration:none;color:var(--ink);background:var(--bg);border-radius:16px;padding:16px;min-height:112px;transition:transform .15s}
-.act:hover{transform:translateY(-2px)}
-.act b{display:block;font-size:17px;margin-bottom:4px}
-.act span{color:var(--mut);font-size:14px;line-height:1.4;display:block}
-.act.main{background:var(--acc);color:#fff}
-.act.main span{color:#ffe7df}
+.acts{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px}
+.act{display:block;text-decoration:none;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);border-radius:16px;padding:14px 16px;transition:transform .15s,background .15s}
+.act:hover{transform:translateY(-2px);background:rgba(255,255,255,.18)}
+.act b{display:block;font-size:17px;margin-bottom:2px}
+.act span{color:#dfe6ff;font-size:14px;line-height:1.4;display:block}
+.act.main{grid-row:span 2;background:#fff;border-color:#fff;color:#1b379c;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;box-shadow:0 10px 30px rgba(8,20,70,.25)}
+.act.main:hover{background:#fff}
+.act.main b{font-size:22px;font-family:Unbounded,"Golos Text",sans-serif;font-weight:500;line-height:1.15}
+.act.main div span{color:#4a5675;font-size:15px}
+.act.main i{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-style:normal;font-weight:600;background:#2347c5;color:#fff;border-radius:12px;padding:10px 16px}
 .help{margin-top:18px;font-size:15px;color:#dfe6ff}
 .help b{color:#fff;white-space:nowrap}
 .pic{position:relative;min-height:330px;align-self:stretch}
 .pic svg{position:absolute;inset:0;width:100%;height:100%}
 @media(prefers-reduced-motion:no-preference){.bub{animation:fl 6s ease-in-out infinite}.bub.b2{animation-delay:-3s}@keyframes fl{50%{transform:translateY(-8px)}}}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.pic{min-height:170px;order:2}}
-.aihl{display:flex;gap:12px;align-items:center;margin-top:12px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;text-decoration:none}
-.aihl:hover{background:rgba(255,255,255,.2)}
+.aihl{display:flex;gap:12px;align-items:center;margin-top:12px;padding:12px 14px;border-radius:14px;background:none;border:1px dashed rgba(255,255,255,.45);color:#fff;text-decoration:none}
+.aihl:hover{background:rgba(255,255,255,.08)}
 .aihl svg{flex:none;width:22px;height:22px}
 .aihl b{display:block}
 .aihl span span{display:block;font-size:14px;color:#dfe6ff;line-height:1.4}
 .ai-tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--link);text-transform:uppercase;letter-spacing:.04em}
 .linkish{border:0;background:none;color:var(--link);cursor:pointer;font:inherit;text-decoration:underline;padding:0}
-@media(max-width:560px){.acts{grid-template-columns:1fr}.act{min-height:0}}
+@media(max-width:560px){.acts{grid-template-columns:1fr}.act.main{grid-row:auto}}
 /* sections */
 .two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
 @media(max-width:820px){.two{grid-template-columns:1fr}}
@@ -222,7 +225,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <h1 data-i="hero_t">Обращения, идеи и новости нашей школы</h1>
         <p class="lead" data-i="hero_p"></p>
         <div class="acts">
-          <a class="act main" href="#write" data-idea="0"><b data-i="act_write"></b><span data-i="act_write_d"></span></a>
+          <a class="act main" href="#write" data-idea="0"><div><b data-i="act_write"></b><span data-i="act_write_d"></span></div><i><span data-i="act_go"></span> <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
           <a class="act" href="#write" data-idea="1"><b data-i="act_idea"></b><span data-i="act_idea_d"></span></a>
           <a class="act" href="#track"><b data-i="act_track"></b><span data-i="act_track_d"></span></a>
         </div>
@@ -375,7 +378,7 @@ act_write:'Написать обращение',act_write_d:'Жалоба или
 help_now:'Нужна помощь прямо сейчас?',help_line:'телефон доверия для детей и молодёжи, бесплатно.',top_ideas:'Популярные идеи',all_ideas:'Все идеи',latest_news:'Новости школы',all_news:'Все новости',
 w_title:'Написать обращение',w_sub:'Жалобу видит только администрация. Идея появится в общем списке, за неё смогут голосовать.',t_complaint:'Жалоба или проблема',t_complaint_d:'Видит только администрация',t_idea:'Идея',t_idea_d:'Публикуется в общем списке',
 f_cat:'Категория',f_subject:'Коротко, о чём',f_text:'Что случилось или что предлагаешь',f_anon:'Отправить анонимно',f_anon_d:'Администрация не увидит твоё имя. Код для проверки ответа будет только у тебя.',f_send:'Отправить',f_need_login:'Чтобы отправить, войди или создай аккаунт.',f_fill:'Заполни тему и текст.',f_nopd:'Не пиши настоящие телефоны, адреса и фамилии.',f_as:'Отправляешь как',
-ai_btn:'Помощь AI',ai_hint:'AI предложит категорию, спокойную формулировку и куда ещё можно обратиться. Это программа, а не человек.',ai_busy:'AI читает текст…',ai_short:'Сначала напиши хотя бы пару предложений о том, что случилось.',ai_na:'AI-помощник сейчас недоступен. Обращение можно отправить и без него.',ai_fail:'Не получилось получить ответ AI. Попробуй ещё раз чуть позже.',ai_cat:'Подходящая категория',ai_calm:'Спокойная формулировка',ai_where:'Куда ещё можно обратиться',ai_use_cat:'Взять категорию и тему',ai_use_text:'Заменить мой текст',ai_undo:'Вернуть мой текст',ai_urgent:'Если тебе или кому-то угрожает опасность прямо сейчас, звони 112. Поговорить анонимно и бесплатно можно по номеру 150.',ai_off:'Похоже, это не про школу. Помощник подсказывает только по школьным обращениям.',ai_dis:'Ответ сгенерирован AI и может содержать ошибки.',ai_x_psych:'Школьный психолог',ai_x_curator:'Твой куратор',ai_x_med:'Медпункт',ai_x_teachers:'Кафедра предмета',ai_x_150:'Телефон доверия 150 (бесплатно, анонимно)',ai_x_111:'Служба 111 (семья и права детей)',ai_x_112:'112, экстренные службы',
+ai_btn:'Помощь AI',ai_hint:'AI предложит категорию, спокойную формулировку и куда ещё можно обратиться. Это программа, а не человек.',ai_busy:'AI читает текст… Если появится окно с вопросом, разреши доступ.',ai_short:'Сначала напиши хотя бы пару предложений о том, что случилось.',ai_na:'AI-помощник сейчас недоступен. Обращение можно отправить и без него.',ai_fail:'Не получилось получить ответ AI. Попробуй ещё раз чуть позже.',ai_cat:'Подходящая категория',ai_calm:'Спокойная формулировка',ai_where:'Куда ещё можно обратиться',ai_use_cat:'Взять категорию и тему',ai_use_text:'Заменить мой текст',ai_undo:'Вернуть мой текст',ai_urgent:'Если тебе или кому-то угрожает опасность прямо сейчас, звони 112. Поговорить анонимно и бесплатно можно по номеру 150.',ai_off:'Похоже, это не про школу. Помощник подсказывает только по школьным обращениям.',ai_dis:'Ответ сгенерирован AI и может содержать ошибки.',ai_x_psych:'Школьный психолог',ai_x_curator:'Твой куратор',ai_x_med:'Медпункт',ai_x_teachers:'Кафедра предмета',ai_x_150:'Телефон доверия 150 (бесплатно, анонимно)',ai_x_111:'Служба 111 (семья и права детей)',ai_x_112:'112, экстренные службы',
 sent_t:'Обращение отправлено',sent_idea:'Идея опубликована в общем списке.',sent_compl:'Обращение получила администрация.',sent_code:'Твой код:',sent_hint:'Сохрани код: по нему можно проверить статус и ответ.',copy:'Скопировать код',copied:'Скопировано',check:'Проверить',write_more:'Написать ещё',
 c_study:'Учёба',c_food:'Питание',c_bullying:'Буллинг',c_building:'Здание и чистота',c_ideas:'Идеи',c_clubs:'Кружки',
 s_new:'Получено',s_review:'На рассмотрении',s_accepted:'Принято',s_done:'Сделано',
@@ -388,7 +391,7 @@ track_t:'Статус обращения',track_sub:'Введи код, кото
 admin_t:'Обращения для администрации',admin_sub:'Демо-режим: меняй статус и отвечай. Так будет работать сторона администрации.',admin_mode:'Режим администратора (демо)',reply_ph:'Ответ автору',send_reply:'Ответить',
 login_t:'Вход',signup_t:'Регистрация',nick:'Никнейм',cls:'Класс',role:'Кто ты',pass:'Пароль',r_student:'Ученик',r_teacher:'Учитель',r_parent:'Родитель',to_login:'Уже есть аккаунт? Войти',to_signup:'Нет аккаунта? Зарегистрироваться',auth_err:'Неверный никнейм или пароль.',taken:'Такой никнейм уже занят.',need_fields:'Заполни никнейм и пароль.',demo_note:'Не используй настоящее имя: это демо, данные хранятся в браузере.',create:'Создать аккаунт',close:'Закрыть',my_link:'Мои обращения',
 anon:'Аноним',adm_name:'Администрация',sys_name:'Система',auto:'Обращение получено. Обычно отвечаем в течение 3 учебных дней.',kind_c:'Жалоба',kind_i:'Идея',
-aihl_t:'AI-помощник поможет написать',aihl_d:'Предложит категорию, перепишет текст спокойно и без личных данных, подскажет, куда ещё обратиться.',ai_tag:'AI-помощник',ai_local:'AI сейчас недоступен, поэтому это простая подсказка по ключевым словам. Текст она не переписывает.',demo_login:'Войти в демо-аккаунт',
+ai_tidy:'Аккуратная версия (без AI)',fx_head:'Что исправлено:',fx_pd:'скрыты телефоны и почта',fx_swear:'убраны грубые слова',fx_caps:'убран капс',fx_punct:'убраны лишние !!! и ???',act_go:'Начать',aihl_t:'AI-помощник поможет написать',aihl_d:'Предложит категорию, перепишет текст спокойно и без личных данных, подскажет, куда ещё обратиться.',ai_tag:'AI-помощник',ai_local:'Упрощённый режим без AI. Настоящий AI работает, когда ты вошёл в аккаунт Claude и разрешил сайту доступ. Сейчас подсказка сделана по правилам прямо на сайте.',demo_login:'Войти в демо-аккаунт',
 footer:'Голос школы. Проект для Rolab AI Startup Challenge, прототип без сервера.',src:'Телефоны доверия:'},
 en:{brand:'School Voice',nav_home:'Home',nav_write:'Write',nav_ideas:'Ideas',nav_news:'News',nav_contacts:'Contacts',nav_track:'Status',nav_admin:'Admin',
 proto:'Prototype without a server: everything you enter stays in this browser only. Administration replies are examples.',login:'Log in',logout:'Log out',
@@ -397,7 +400,7 @@ act_write:'Write a request',act_write_d:'A complaint or problem, only the admini
 help_now:'Need help right now?',help_line:'free helpline for children and young people.',top_ideas:'Popular ideas',all_ideas:'All ideas',latest_news:'School news',all_news:'All news',
 w_title:'Write a request',w_sub:'Only the administration sees a complaint. An idea appears in the public list where people can vote for it.',t_complaint:'Complaint or problem',t_complaint_d:'Only the administration sees it',t_idea:'Idea',t_idea_d:'Published in the public list',
 f_cat:'Category',f_subject:'In short, what is it about',f_text:'What happened or what do you suggest',f_anon:'Send anonymously',f_anon_d:'The administration will not see your name. Only you get the code to check the reply.',f_send:'Send',f_need_login:'Log in or create an account to send.',f_fill:'Fill in the subject and text.',f_nopd:'Do not write real phone numbers, addresses or surnames.',f_as:'Sending as',
-ai_btn:'AI help',ai_hint:'AI suggests a category, calmer wording and where else to turn. It is a program, not a person.',ai_busy:'AI is reading…',ai_short:'First write at least a couple of sentences about what happened.',ai_na:'The AI helper is not available right now. You can send the request without it.',ai_fail:'Could not get an AI answer. Please try again a bit later.',ai_cat:'Suggested category',ai_calm:'Calmer wording',ai_where:'Where else to turn',ai_use_cat:'Use category and subject',ai_use_text:'Replace my text',ai_undo:'Restore my text',ai_urgent:'If you or someone else is in danger right now, call 112. To talk anonymously for free, call 150.',ai_off:'This does not seem to be about school. The helper only works with school requests.',ai_dis:'This answer was generated by AI and may contain mistakes.',ai_x_psych:'School psychologist',ai_x_curator:'Your curator',ai_x_med:'Medical room',ai_x_teachers:'Subject department',ai_x_150:'Helpline 150 (free, anonymous)',ai_x_111:'Service 111 (family and child rights)',ai_x_112:'112, emergency services',
+ai_btn:'AI help',ai_hint:'AI suggests a category, calmer wording and where else to turn. It is a program, not a person.',ai_busy:'AI is reading… If a window asks for permission, allow it.',ai_short:'First write at least a couple of sentences about what happened.',ai_na:'The AI helper is not available right now. You can send the request without it.',ai_fail:'Could not get an AI answer. Please try again a bit later.',ai_cat:'Suggested category',ai_calm:'Calmer wording',ai_where:'Where else to turn',ai_use_cat:'Use category and subject',ai_use_text:'Replace my text',ai_undo:'Restore my text',ai_urgent:'If you or someone else is in danger right now, call 112. To talk anonymously for free, call 150.',ai_off:'This does not seem to be about school. The helper only works with school requests.',ai_dis:'This answer was generated by AI and may contain mistakes.',ai_x_psych:'School psychologist',ai_x_curator:'Your curator',ai_x_med:'Medical room',ai_x_teachers:'Subject department',ai_x_150:'Helpline 150 (free, anonymous)',ai_x_111:'Service 111 (family and child rights)',ai_x_112:'112, emergency services',
 sent_t:'Request sent',sent_idea:'Your idea is published in the public list.',sent_compl:'The administration has received your request.',sent_code:'Your code:',sent_hint:'Keep the code: use it to check the status and reply.',copy:'Copy code',copied:'Copied',check:'Check',write_more:'Write another',
 c_study:'Studies',c_food:'Food',c_bullying:'Bullying',c_building:'Building and cleanliness',c_ideas:'Ideas',c_clubs:'Clubs',
 s_new:'Received',s_review:'Under review',s_accepted:'Accepted',s_done:'Done',
@@ -410,7 +413,7 @@ track_t:'Request status',track_sub:'Enter the code you got when sending.',sample
 admin_t:'Requests for the administration',admin_sub:'Demo mode: change the status and reply. This is how the administration side will work.',admin_mode:'Admin mode (demo)',reply_ph:'Reply to the author',send_reply:'Reply',
 login_t:'Log in',signup_t:'Sign up',nick:'Nickname',cls:'Grade',role:'You are',pass:'Password',r_student:'Student',r_teacher:'Teacher',r_parent:'Parent',to_login:'Have an account? Log in',to_signup:'No account? Sign up',auth_err:'Wrong nickname or password.',taken:'This nickname is taken.',need_fields:'Fill in nickname and password.',demo_note:'Do not use your real name: this is a demo, data stays in the browser.',create:'Create account',close:'Close',my_link:'My requests',
 anon:'Anonymous',adm_name:'Administration',sys_name:'System',auto:'Request received. We usually reply within 3 school days.',kind_c:'Complaint',kind_i:'Idea',
-aihl_t:'AI helper makes writing easier',aihl_d:'Suggests a category, rewrites the text calmly without personal data, and tells you where else to turn.',ai_tag:'AI helper',ai_local:'AI is not available right now, so this is a simple keyword hint. It does not rewrite the text.',demo_login:'Use the demo account',
+ai_tidy:'Tidy version (no AI)',fx_head:'What was fixed:',fx_pd:'phones and emails hidden',fx_swear:'rude words removed',fx_caps:'caps lock removed',fx_punct:'extra !!! and ??? removed',act_go:'Start',aihl_t:'AI helper makes writing easier',aihl_d:'Suggests a category, rewrites the text calmly without personal data, and tells you where else to turn.',ai_tag:'AI helper',ai_local:'Simple mode without AI. Real AI works when you are signed in to Claude and allow the site access. This hint is made by rules on the site itself.',demo_login:'Use the demo account',
 footer:'School Voice. A project for Rolab AI Startup Challenge, prototype without a server.',src:'Helplines:'},
 kz:{brand:'Мектеп үні',nav_home:'Басты бет',nav_write:'Жазу',nav_ideas:'Идеялар',nav_news:'Жаңалықтар',nav_contacts:'Байланыс',nav_track:'Мәртебе',nav_admin:'Әкімші',
 proto:'Серверсіз прототип: енгізгеннің бәрі тек осы браузерде сақталады. Әкімшілік жауаптары — мысалдар.',login:'Кіру',logout:'Шығу',
@@ -419,7 +422,7 @@ act_write:'Өтініш жазу',act_write_d:'Шағым немесе мәсе�
 help_now:'Дәл қазір көмек керек пе?',help_line:'балалар мен жастарға арналған тегін сенім телефоны.',top_ideas:'Танымал идеялар',all_ideas:'Барлық идеялар',latest_news:'Мектеп жаңалықтары',all_news:'Барлық жаңалықтар',
 w_title:'Өтініш жазу',w_sub:'Шағымды тек әкімшілік көреді. Идея жалпы тізімде шығады, оған дауыс беруге болады.',t_complaint:'Шағым немесе мәселе',t_complaint_d:'Тек әкімшілік көреді',t_idea:'Идея',t_idea_d:'Жалпы тізімде жарияланады',
 f_cat:'Санат',f_subject:'Қысқаша, не туралы',f_text:'Не болды немесе не ұсынасың',f_anon:'Жасырын жіберу',f_anon_d:'Әкімшілік атыңды көрмейді. Жауапты тексеретін код тек сенде болады.',f_send:'Жіберу',f_need_login:'Жіберу үшін кір немесе аккаунт аш.',f_fill:'Тақырып пен мәтінді толтыр.',f_nopd:'Нақты телефон, мекенжай және тегіңді жазба.',f_as:'Жіберуші',
-ai_btn:'AI көмегі',ai_hint:'AI санатты, сабырлы тұжырымды және тағы қайда жүгінуге болатынын ұсынады. Бұл адам емес, бағдарлама.',ai_busy:'AI мәтінді оқып жатыр…',ai_short:'Алдымен не болғаны туралы кемінде екі сөйлем жаз.',ai_na:'AI көмекшісі қазір қолжетімсіз. Өтінішті онсыз да жіберуге болады.',ai_fail:'AI жауабын алу мүмкін болмады. Сәл кейінірек қайталап көр.',ai_cat:'Лайықты санат',ai_calm:'Сабырлы тұжырым',ai_where:'Тағы қайда жүгінуге болады',ai_use_cat:'Санат пен тақырыпты алу',ai_use_text:'Мәтінімді ауыстыру',ai_undo:'Мәтінімді қайтару',ai_urgent:'Егер саған немесе біреуге дәл қазір қауіп төнсе, 112-ге қоңырау шал. Анонимді әрі тегін сөйлесу үшін 150 нөмірі бар.',ai_off:'Бұл мектеп туралы емес сияқты. Көмекші тек мектеп өтініштері бойынша кеңес береді.',ai_dis:'Жауапты AI жасаған, қателер болуы мүмкін.',ai_x_psych:'Мектеп психологы',ai_x_curator:'Сенің кураторың',ai_x_med:'Медпункт',ai_x_teachers:'Пән кафедрасы',ai_x_150:'Сенім телефоны 150 (тегін, анонимді)',ai_x_111:'111 қызметі (отбасы және бала құқықтары)',ai_x_112:'112, шұғыл қызметтер',
+ai_btn:'AI көмегі',ai_hint:'AI санатты, сабырлы тұжырымды және тағы қайда жүгінуге болатынын ұсынады. Бұл адам емес, бағдарлама.',ai_busy:'AI мәтінді оқып жатыр… Рұқсат сұрайтын терезе шықса, рұқсат бер.',ai_short:'Алдымен не болғаны туралы кемінде екі сөйлем жаз.',ai_na:'AI көмекшісі қазір қолжетімсіз. Өтінішті онсыз да жіберуге болады.',ai_fail:'AI жауабын алу мүмкін болмады. Сәл кейінірек қайталап көр.',ai_cat:'Лайықты санат',ai_calm:'Сабырлы тұжырым',ai_where:'Тағы қайда жүгінуге болады',ai_use_cat:'Санат пен тақырыпты алу',ai_use_text:'Мәтінімді ауыстыру',ai_undo:'Мәтінімді қайтару',ai_urgent:'Егер саған немесе біреуге дәл қазір қауіп төнсе, 112-ге қоңырау шал. Анонимді әрі тегін сөйлесу үшін 150 нөмірі бар.',ai_off:'Бұл мектеп туралы емес сияқты. Көмекші тек мектеп өтініштері бойынша кеңес береді.',ai_dis:'Жауапты AI жасаған, қателер болуы мүмкін.',ai_x_psych:'Мектеп психологы',ai_x_curator:'Сенің кураторың',ai_x_med:'Медпункт',ai_x_teachers:'Пән кафедрасы',ai_x_150:'Сенім телефоны 150 (тегін, анонимді)',ai_x_111:'111 қызметі (отбасы және бала құқықтары)',ai_x_112:'112, шұғыл қызметтер',
 sent_t:'Өтініш жіберілді',sent_idea:'Идея жалпы тізімде жарияланды.',sent_compl:'Өтінішті әкімшілік алды.',sent_code:'Сенің кодың:',sent_hint:'Кодты сақта: ол арқылы мәртебе мен жауапты тексеруге болады.',copy:'Кодты көшіру',copied:'Көшірілді',check:'Тексеру',write_more:'Тағы жазу',
 c_study:'Оқу',c_food:'Тамақтану',c_bullying:'Буллинг',c_building:'Ғимарат және тазалық',c_ideas:'Идеялар',c_clubs:'Үйірмелер',
 s_new:'Алынды',s_review:'Қаралуда',s_accepted:'Мақұлданды',s_done:'Орындалды',
@@ -432,7 +435,7 @@ track_t:'Өтініш мәртебесі',track_sub:'Жіберген кезде
 admin_t:'Әкімшілікке келген өтініштер',admin_sub:'Демо режим: мәртебені өзгерт және жауап жаз. Әкімшілік жағы осылай жұмыс істейді.',admin_mode:'Әкімші режимі (демо)',reply_ph:'Авторға жауап',send_reply:'Жауап беру',
 login_t:'Кіру',signup_t:'Тіркелу',nick:'Лақап ат',cls:'Сынып',role:'Сен кімсің',pass:'Құпиясөз',r_student:'Оқушы',r_teacher:'Мұғалім',r_parent:'Ата-ана',to_login:'Аккаунт бар ма? Кіру',to_signup:'Аккаунт жоқ па? Тіркелу',auth_err:'Лақап ат немесе құпиясөз қате.',taken:'Бұл лақап ат бос емес.',need_fields:'Лақап ат пен құпиясөзді толтыр.',demo_note:'Нақты атыңды жазба: бұл демо, деректер браузерде сақталады.',create:'Аккаунт ашу',close:'Жабу',my_link:'Менің өтініштерім',
 anon:'Жасырын',adm_name:'Әкімшілік',sys_name:'Жүйе',auto:'Өтініш алынды. Әдетте 3 оқу күні ішінде жауап береміз.',kind_c:'Шағым',kind_i:'Идея',
-aihl_t:'AI көмекшісі жазуға көмектеседі',aihl_d:'Санатты ұсынады, мәтінді жеке деректерсіз сабырлы түрде қайта жазады және тағы қайда жүгінуге болатынын айтады.',ai_tag:'AI көмекшісі',ai_local:'AI қазір қолжетімсіз, сондықтан бұл кілт сөздер бойынша қарапайым кеңес. Ол мәтінді қайта жазбайды.',demo_login:'Демо аккаунтпен кіру',
+ai_tidy:'Ұқыпты нұсқа (AI-сыз)',fx_head:'Не түзетілді:',fx_pd:'телефон мен пошта жасырылды',fx_swear:'дөрекі сөздер алынды',fx_caps:'бас әріптер түзетілді',fx_punct:'артық !!! және ??? алынды',act_go:'Бастау',aihl_t:'AI көмекшісі жазуға көмектеседі',aihl_d:'Санатты ұсынады, мәтінді жеке деректерсіз сабырлы түрде қайта жазады және тағы қайда жүгінуге болатынын айтады.',ai_tag:'AI көмекшісі',ai_local:'AI-сыз қарапайым режим. Нақты AI Claude аккаунтына кіріп, сайтқа рұқсат бергенде жұмыс істейді. Бұл кеңесті сайттың өз ережелері жасады.',demo_login:'Демо аккаунтпен кіру',
 footer:'Мектеп үні. Rolab AI Startup Challenge жобасы, серверсіз прототип.',src:'Сенім телефондары:'}
 };
 let lang=store.get('gs_lang','ru');if(!L[lang])lang='ru';
@@ -682,20 +685,36 @@ const KW={
  ideas:/предлага|идея|давайте|хорошо бы|было бы|ұсын|идея|suggest|idea|could we|would be great/i};
 const KW_URGENT=/суицид|покончить|не хочу жить|убить себя|режу себя|порезать|самоповрежд|избил|избивают|угрожают убить|нож|өзімді өлтір|өмір сүргім келмейді|suicid|kill myself|hurt myself|self-harm|knife/i;
 const KW_MED=/болит|плохо себя|температур|тошнит|голова|травм|ауырады|hurt|sick|fever|headache|injur/i;
-function aiLocal(text,kind){
+function aiLocal(text,kind,textOnly){
  const urgent=KW_URGENT.test(text);let cat=null;
  for(const c of ['bullying','food','building','clubs','study','ideas'])if(KW[c].test(text)){cat=c;break}
  if(kind==='idea'&&cat!=='bullying')cat=cat&&cat!=='ideas'?cat:'ideas';
  const where=[];if(cat==='bullying')where.push('psych','curator');if(KW_MED.test(text))where.push('med');if(cat==='study')where.push('teachers','curator');if(cat==='building'||cat==='food')where.push('curator');
  if(!where.length)where.push('curator');
- return {category:cat,title:'',calm:'',where:[...new Set(where)].slice(0,3),urgent,off_topic:false,local:true}}
+ const td=aiTidy('',textOnly,kind);
+ return {category:cat,title:'',calm:td.calm,fixes:td.fixes,where:[...new Set(where)].slice(0,3),urgent,off_topic:false,local:true}}
+const SWEAR=/(^|[^а-яёa-z])(х[уy][йеёяию]\S*|п[иі]зд\S*|[её]б[аеиуо]\S*|бля\S*|сук[аиу]\S*|муда\S*|fuck\S*|shit\S*)/gi;
+function aiTidy(title,text,kind){
+ const fixes=new Set();let x=text;
+ x=x.replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,()=>{fixes.add('fx_pd');return '[почта скрыта]'});
+ x=x.replace(/(\+?\d[\d\s()-]{8,}\d)/g,()=>{fixes.add('fx_pd');return '[номер скрыт]'});
+ x=x.replace(SWEAR,(m,a)=>{fixes.add('fx_swear');return a+'…'});
+ x=x.replace(/[A-ZА-ЯЁӘҒҚҢӨҰҮҺІ]{4,}/g,w=>{fixes.add('fx_caps');return w.toLowerCase()});
+ x=x.replace(/([!?])\1+/g,(m,c)=>{fixes.add('fx_punct');return c});
+ x=x.replace(/\s+/g,' ').trim();if(x&&!/[.!?…]$/.test(x))x+='.';
+ x=x.charAt(0).toUpperCase()+x.slice(1);
+ const T={ru:[ 'Здравствуйте. ','Прошу разобраться и сообщить, что можно сделать. Спасибо.','Предлагаю идею: ','Буду рад(а), если это рассмотрят. Спасибо.'],
+  en:['Hello. ','Please look into this and let me know what can be done. Thank you.','I would like to suggest: ','I would be glad if this is considered. Thank you.'],
+  kz:['Сәлеметсіз бе. ','Осы мәселені қарап, не істеуге болатынын айтуларыңызды сұраймын. Рақмет.','Мына идеяны ұсынамын: ','Қарастырылса қуанар едім. Рақмет.']}[lang]||[];
+ const calm=kind==='idea'?T[2]+x+'\n\n'+T[3]:T[0]+x+'\n\n'+T[1];
+ return {calm,fixes:[...fixes]}}
 const withTimeout=(pr,ms)=>Promise.race([pr,new Promise((_,rej)=>setTimeout(()=>rej({code:'timeout'}),ms))]);
 async function aiHelp(){
  const title=$('#wTitle').value.trim(),text=$('#wText').value.trim();
  if(text.replace(/\s+/g,' ').length<15){aiMsg('ai_short','err');return}
  const run=++aiRun;const btn=$('#aiBtn');btn.disabled=true;aiMsg('ai_busy','ai-busy');
  const kind=$('#wForm').querySelector('[name=kind]:checked').value;
- const fallback=()=>{if(run!==aiRun)return;aiShow(aiLocal(title+' '+text,kind),text)};
+ const fallback=()=>{if(run!==aiRun)return;aiShow(aiLocal(title+' '+text,kind,text),text)};
  try{
   let sample=null;
   try{sample=window.claude&&window.claude.use?await withTimeout(window.claude.use('sample'),15000):null}catch(e0){sample=null}
@@ -703,8 +722,8 @@ async function aiHelp(){
   if(!sample){fallback();return}
   const prompt=aiPrompt(title.slice(0,200),text.slice(0,2000),kind);
   let r;
-  try{r=sample.json?await withTimeout(sample.json(prompt,{modelTier:'quick'}),45000):null;r=aiParse(r)}
-  catch(e1){if(e1&&(e1.code==='not_granted'||e1.code==='rate_limited'||e1.code==='timeout'))throw e1;r=aiParse(await withTimeout(sample(prompt,{modelTier:'quick'}),45000))}
+  try{r=sample.json?await sample.json(prompt,{modelTier:'quick'}):null;r=aiParse(r)}
+  catch(e1){if(e1&&e1.code&&e1.code!=='invalid_json'&&e1.code!=='capability_removed')throw e1;r=aiParse(await sample(prompt,{modelTier:'quick'}))}
   if(run!==aiRun)return;
   if(!r||typeof r!=='object')throw new Error('bad');
   aiShow(r,text);
@@ -726,7 +745,7 @@ function aiShow(r,orig){
   const b=el('button','btn sm',t('ai_use_cat'));b.type='button';b.onclick=()=>{$('#wCat').value=cat;if(tt&&!$('#wTitle').value.trim())$('#wTitle').value=tt;if(cat==='ideas'){$('#wForm').querySelector('[name=kind][value=idea]').checked=true;$('#wCat').value='ideas'}b.disabled=true};
   row.append(b);d.append(row);o.append(d)}
  const calm=String(r.calm||'').trim().slice(0,2000);
- if(calm){const d=el('div');d.append(el('h4',null,t('ai_calm')));d.append(el('p','calm',calm));const row=el('div','row');row.style.marginTop='8px';
+ if(calm){const d=el('div');d.append(el('h4',null,t(r.local?'ai_tidy':'ai_calm')));d.append(el('p','calm',calm));if(r.local&&Array.isArray(r.fixes)&&r.fixes.length)d.append(el('p','note',t('fx_head')+' '+r.fixes.map(k=>t(k)).join(', ')+'.'));const row=el('div','row');row.style.marginTop='8px';
   const b=el('button','btn sm',t('ai_use_text'));b.type='button';
   b.onclick=()=>{if(b.dataset.on){$('#wText').value=aiPrev??orig;b.textContent=t('ai_use_text');delete b.dataset.on}else{aiPrev=$('#wText').value;$('#wText').value=calm;b.textContent=t('ai_undo');b.dataset.on='1'}};
   row.append(b);d.append(row);o.append(d)}
