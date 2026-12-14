@@ -49,7 +49,9 @@ nav a.on{color:var(--blue);background:var(--soft);color:var(--link)}
 .btn.sm{min-height:36px;padding:0 12px;font-size:14px;border-radius:10px}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .proto{background:var(--acc2);color:var(--ink);font-size:14px;padding:8px max(5vw,16px);text-align:center}
-@media(max-width:860px){nav{order:3;flex-basis:100%}.top{row-gap:4px}}
+@media(max-width:860px){nav{order:3;flex-basis:100%;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:24px}.top{row-gap:4px}}
+@media(max-width:560px){.top{gap:8px;padding:8px 12px;flex-wrap:wrap}.logo{font-size:15px;gap:8px}.logo svg{width:28px;height:28px}.tools{gap:6px}.lang button{padding:6px 8px;font-size:13px;min-height:38px}#authBtn{padding:0 10px}nav a{padding:8px 10px}.proto{font-size:13px;padding:6px 12px}}
+@media(max-width:345px){.logo span{display:none}}
 /* hero */
 .hero{background:var(--blue);color:var(--bink)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,56px);align-items:end}
@@ -66,7 +68,14 @@ nav a.on{color:var(--blue);background:var(--soft);color:var(--link)}
 .pic{position:relative;min-height:330px;align-self:stretch}
 .pic svg{position:absolute;inset:0;width:100%;height:100%}
 @media(prefers-reduced-motion:no-preference){.bub{animation:fl 6s ease-in-out infinite}.bub.b2{animation-delay:-3s}@keyframes fl{50%{transform:translateY(-8px)}}}
-@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.pic{min-height:220px;order:-1}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.pic{min-height:170px;order:2}}
+.aihl{display:flex;gap:12px;align-items:center;margin-top:12px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;text-decoration:none}
+.aihl:hover{background:rgba(255,255,255,.2)}
+.aihl svg{flex:none;width:22px;height:22px}
+.aihl b{display:block}
+.aihl span span{display:block;font-size:14px;color:#dfe6ff;line-height:1.4}
+.ai-tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--link);text-transform:uppercase;letter-spacing:.04em}
+.linkish{border:0;background:none;color:var(--link);cursor:pointer;font:inherit;text-decoration:underline;padding:0}
 @media(max-width:560px){.acts{grid-template-columns:1fr}.act{min-height:0}}
 /* sections */
 .two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
@@ -130,7 +139,7 @@ textarea{min-height:140px;resize:vertical}
 .code{font-family:Unbounded,sans-serif;font-size:clamp(32px,6vw,44px);letter-spacing:.04em;margin:8px 0;white-space:nowrap}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 /* ai helper */
-.ai{border:1px dashed var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:12px;background:var(--bg)}
+.ai{border:1px solid var(--link);border-radius:14px;padding:12px 14px;display:grid;gap:12px;background:var(--bg)}
 .ai .note{margin:0}
 .ai-out{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:12px}
 .ai-out h4{margin:0 0 4px;font-size:14px;color:var(--mut);font-weight:600}
@@ -181,7 +190,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <body>
 <header>
   <div class="top">
-    <a class="logo" href="#home" aria-label="home">
+    <a class="logo" href="#home" data-ia="brand">
       <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#2347c5"/><path d="M8 10h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-5 4v-4H8a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z" fill="#fff"/><circle cx="12" cy="16" r="1.6" fill="#f2643a"/><circle cx="16" cy="16" r="1.6" fill="#f2643a"/><circle cx="20" cy="16" r="1.6" fill="#f2643a"/></svg>
       <span data-i="brand">Голос школы</span>
     </a>
@@ -213,10 +222,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <h1 data-i="hero_t">Обращения, идеи и новости нашей школы</h1>
         <p class="lead" data-i="hero_p"></p>
         <div class="acts">
-          <a class="act main" href="#write"><b data-i="act_write"></b><span data-i="act_write_d"></span></a>
+          <a class="act main" href="#write" data-idea="0"><b data-i="act_write"></b><span data-i="act_write_d"></span></a>
           <a class="act" href="#write" data-idea="1"><b data-i="act_idea"></b><span data-i="act_idea_d"></span></a>
           <a class="act" href="#track"><b data-i="act_track"></b><span data-i="act_track_d"></span></a>
         </div>
+        <a class="aihl" href="#write" data-idea="0"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1.5l1.7 4.8 4.8 1.7-4.8 1.7L9 14.5l-1.7-4.8L2.5 8l4.8-1.7z" fill="currentColor"/></svg><span><b data-i="aihl_t"></b><span data-i="aihl_d"></span></span></a>
         <p class="help"><span data-i="help_now"></span> <b>150</b> · <span data-i="help_line"></span> <a href="#contacts" style="color:#fff" data-i="nav_contacts"></a></p>
       </div>
       <div class="pic">
@@ -268,6 +278,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <label class="f"><span data-i="f_subject"></span><input type="text" id="wTitle" maxlength="120"></label>
       <label class="f"><span data-i="f_text"></span><textarea id="wText" maxlength="2000"></textarea><span class="note" data-i="f_nopd"></span></label>
       <div class="ai" id="aiBox">
+        <span class="ai-tag"><svg width="14" height="14" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1.5l1.7 4.8 4.8 1.7-4.8 1.7L9 14.5l-1.7-4.8L2.5 8l4.8-1.7z" fill="currentColor"/></svg><span data-i="ai_tag"></span></span>
         <div class="row"><button class="btn" type="button" id="aiBtn"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1.5l1.7 4.8 4.8 1.7-4.8 1.7L9 14.5l-1.7-4.8L2.5 8l4.8-1.7z" fill="currentColor"/></svg><span data-i="ai_btn"></span></button><span class="note" data-i="ai_hint"></span></div>
         <div id="aiOut" class="ai-out" hidden aria-live="polite"></div>
       </div>
@@ -327,8 +338,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="band pagehead"><div class="wrap"><h1 data-i="track_t"></h1><p class="sub" data-i="track_sub"></p></div></div>
   <div class="band"><div class="wrap two">
     <div>
-      <form class="row" id="tForm" novalidate><input type="text" id="tCode" style="max-width:240px;text-transform:uppercase" autocomplete="off" aria-label="code"><button class="btn pri" type="submit" data-i="check"></button></form>
-      <p class="note" data-i="sample_code_hint"></p>
+      <form class="row" id="tForm" novalidate><input type="text" id="tCode" style="flex:1 1 160px;max-width:240px;text-transform:uppercase" autocomplete="off" placeholder="AB-2048" data-iar="track_t"><button class="btn pri" type="submit" data-i="check"></button></form>
+      <p class="note"><span data-i="sample_code_hint"></span> <button type="button" class="linkish" data-code="AB-2048">AB-2048</button></p>
       <div id="tRes"></div>
     </div>
     <div><h2 data-i="my_posts"></h2><div id="tMine"></div></div>
@@ -373,10 +384,11 @@ news_t:'Новости школы',news_sub:'Публикует админист
 contacts_t:'Полезные контакты',contacts_sub:'К кому и куда можно обратиться.',sample_note:'Кабинеты и часы школьных служб здесь примерные. Номера телефонов школы уточняй у своего куратора. Номера 150, 111 и 112 настоящие.',
 g_hotline:'Телефоны доверия',g_psych:'Психологи',g_curators:'Кураторы',g_med:'Медпункт',g_teachers:'Учителя кафедр',
 ai_soon:'Скоро: помощник, который ответит на вопросы о кружках и поможет сортировать обращения.',
-track_t:'Статус обращения',track_sub:'Введи код, который получил при отправке.',sample_code_hint:'Пример кода: AB-2048',track_none:'Обращение с таким кодом не найдено.',my_posts:'Мои обращения',mine_empty:'Войди, чтобы видеть свои обращения.',mine_none:'Пока нет обращений.',
+track_t:'Статус обращения',track_sub:'Введи код, который получил при отправке.',sample_code_hint:'Пример кода:',track_none:'Обращение с таким кодом не найдено.',my_posts:'Мои обращения',mine_empty:'Войди, чтобы видеть свои обращения.',mine_none:'Пока нет обращений.',
 admin_t:'Обращения для администрации',admin_sub:'Демо-режим: меняй статус и отвечай. Так будет работать сторона администрации.',admin_mode:'Режим администратора (демо)',reply_ph:'Ответ автору',send_reply:'Ответить',
 login_t:'Вход',signup_t:'Регистрация',nick:'Никнейм',cls:'Класс',role:'Кто ты',pass:'Пароль',r_student:'Ученик',r_teacher:'Учитель',r_parent:'Родитель',to_login:'Уже есть аккаунт? Войти',to_signup:'Нет аккаунта? Зарегистрироваться',auth_err:'Неверный никнейм или пароль.',taken:'Такой никнейм уже занят.',need_fields:'Заполни никнейм и пароль.',demo_note:'Не используй настоящее имя: это демо, данные хранятся в браузере.',create:'Создать аккаунт',close:'Закрыть',my_link:'Мои обращения',
 anon:'Аноним',adm_name:'Администрация',sys_name:'Система',auto:'Обращение получено. Обычно отвечаем в течение 3 учебных дней.',kind_c:'Жалоба',kind_i:'Идея',
+aihl_t:'AI-помощник поможет написать',aihl_d:'Предложит категорию, перепишет текст спокойно и без личных данных, подскажет, куда ещё обратиться.',ai_tag:'AI-помощник',ai_local:'AI сейчас недоступен, поэтому это простая подсказка по ключевым словам. Текст она не переписывает.',demo_login:'Войти в демо-аккаунт',
 footer:'Голос школы. Проект для Rolab AI Startup Challenge, прототип без сервера.',src:'Телефоны доверия:'},
 en:{brand:'School Voice',nav_home:'Home',nav_write:'Write',nav_ideas:'Ideas',nav_news:'News',nav_contacts:'Contacts',nav_track:'Status',nav_admin:'Admin',
 proto:'Prototype without a server: everything you enter stays in this browser only. Administration replies are examples.',login:'Log in',logout:'Log out',
@@ -394,10 +406,11 @@ news_t:'School news',news_sub:'Posted by the administration.',add_news:'Add news
 contacts_t:'Useful contacts',contacts_sub:'Who to go to and where.',sample_note:'Rooms and hours of school services here are approximate. Ask your curator for school phone numbers. Numbers 150, 111 and 112 are real.',
 g_hotline:'Helplines',g_psych:'Psychologists',g_curators:'Class curators',g_med:'Medical room',g_teachers:'Department teachers',
 ai_soon:'Coming soon: an assistant that answers questions about clubs and helps sort requests.',
-track_t:'Request status',track_sub:'Enter the code you got when sending.',sample_code_hint:'Sample code: AB-2048',track_none:'No request with this code.',my_posts:'My requests',mine_empty:'Log in to see your requests.',mine_none:'No requests yet.',
+track_t:'Request status',track_sub:'Enter the code you got when sending.',sample_code_hint:'Sample code:',track_none:'No request with this code.',my_posts:'My requests',mine_empty:'Log in to see your requests.',mine_none:'No requests yet.',
 admin_t:'Requests for the administration',admin_sub:'Demo mode: change the status and reply. This is how the administration side will work.',admin_mode:'Admin mode (demo)',reply_ph:'Reply to the author',send_reply:'Reply',
 login_t:'Log in',signup_t:'Sign up',nick:'Nickname',cls:'Grade',role:'You are',pass:'Password',r_student:'Student',r_teacher:'Teacher',r_parent:'Parent',to_login:'Have an account? Log in',to_signup:'No account? Sign up',auth_err:'Wrong nickname or password.',taken:'This nickname is taken.',need_fields:'Fill in nickname and password.',demo_note:'Do not use your real name: this is a demo, data stays in the browser.',create:'Create account',close:'Close',my_link:'My requests',
 anon:'Anonymous',adm_name:'Administration',sys_name:'System',auto:'Request received. We usually reply within 3 school days.',kind_c:'Complaint',kind_i:'Idea',
+aihl_t:'AI helper makes writing easier',aihl_d:'Suggests a category, rewrites the text calmly without personal data, and tells you where else to turn.',ai_tag:'AI helper',ai_local:'AI is not available right now, so this is a simple keyword hint. It does not rewrite the text.',demo_login:'Use the demo account',
 footer:'School Voice. A project for Rolab AI Startup Challenge, prototype without a server.',src:'Helplines:'},
 kz:{brand:'Мектеп үні',nav_home:'Басты бет',nav_write:'Жазу',nav_ideas:'Идеялар',nav_news:'Жаңалықтар',nav_contacts:'Байланыс',nav_track:'Мәртебе',nav_admin:'Әкімші',
 proto:'Серверсіз прототип: енгізгеннің бәрі тек осы браузерде сақталады. Әкімшілік жауаптары — мысалдар.',login:'Кіру',logout:'Шығу',
@@ -415,10 +428,11 @@ news_t:'Мектеп жаңалықтары',news_sub:'Әкімшілік жар
 contacts_t:'Пайдалы байланыстар',contacts_sub:'Кімге және қайда жүгінуге болады.',sample_note:'Мұндағы мектеп қызметтерінің кабинеттері мен уақыты шамамен берілген. Мектеп телефондарын кураторыңнан сұра. 150, 111 және 112 нөмірлері нақты.',
 g_hotline:'Сенім телефондары',g_psych:'Психологтар',g_curators:'Кураторлар',g_med:'Медпункт',g_teachers:'Кафедра мұғалімдері',
 ai_soon:'Жақында: үйірмелер туралы сұрақтарға жауап беріп, өтініштерді сұрыптауға көмектесетін көмекші.',
-track_t:'Өтініш мәртебесі',track_sub:'Жіберген кезде алған кодты енгіз.',sample_code_hint:'Мысал код: AB-2048',track_none:'Мұндай кодпен өтініш табылмады.',my_posts:'Менің өтініштерім',mine_empty:'Өтініштеріңді көру үшін кір.',mine_none:'Әзірге өтініш жоқ.',
+track_t:'Өтініш мәртебесі',track_sub:'Жіберген кезде алған кодты енгіз.',sample_code_hint:'Мысал код:',track_none:'Мұндай кодпен өтініш табылмады.',my_posts:'Менің өтініштерім',mine_empty:'Өтініштеріңді көру үшін кір.',mine_none:'Әзірге өтініш жоқ.',
 admin_t:'Әкімшілікке келген өтініштер',admin_sub:'Демо режим: мәртебені өзгерт және жауап жаз. Әкімшілік жағы осылай жұмыс істейді.',admin_mode:'Әкімші режимі (демо)',reply_ph:'Авторға жауап',send_reply:'Жауап беру',
 login_t:'Кіру',signup_t:'Тіркелу',nick:'Лақап ат',cls:'Сынып',role:'Сен кімсің',pass:'Құпиясөз',r_student:'Оқушы',r_teacher:'Мұғалім',r_parent:'Ата-ана',to_login:'Аккаунт бар ма? Кіру',to_signup:'Аккаунт жоқ па? Тіркелу',auth_err:'Лақап ат немесе құпиясөз қате.',taken:'Бұл лақап ат бос емес.',need_fields:'Лақап ат пен құпиясөзді толтыр.',demo_note:'Нақты атыңды жазба: бұл демо, деректер браузерде сақталады.',create:'Аккаунт ашу',close:'Жабу',my_link:'Менің өтініштерім',
 anon:'Жасырын',adm_name:'Әкімшілік',sys_name:'Жүйе',auto:'Өтініш алынды. Әдетте 3 оқу күні ішінде жауап береміз.',kind_c:'Шағым',kind_i:'Идея',
+aihl_t:'AI көмекшісі жазуға көмектеседі',aihl_d:'Санатты ұсынады, мәтінді жеке деректерсіз сабырлы түрде қайта жазады және тағы қайда жүгінуге болатынын айтады.',ai_tag:'AI көмекшісі',ai_local:'AI қазір қолжетімсіз, сондықтан бұл кілт сөздер бойынша қарапайым кеңес. Ол мәтінді қайта жазбайды.',demo_login:'Демо аккаунтпен кіру',
 footer:'Мектеп үні. Rolab AI Startup Challenge жобасы, серверсіз прототип.',src:'Сенім телефондары:'}
 };
 let lang=store.get('gs_lang','ru');if(!L[lang])lang='ru';
@@ -455,7 +469,7 @@ const SEED=[
  replies:[{from:'system',t:T0-3*DAY,text:'@auto'},{from:'admin',t:T0-2*DAY,text:{ru:'Спасибо. Заявку передали завхозу, кран заменят до пятницы.',en:'Thank you. We passed it to facilities, the tap will be replaced by Friday.',kz:'Рақмет. Өтініш шаруашылық бөліміне берілді, кран жұмаға дейін ауыстырылады.'}}]}
 ];
 const NEWS_SEED=[
-{id:'n1',date:T0-1*DAY,title:{ru:'Неделя науки: приём проектов до 15 декабря',en:'Science week: projects accepted until 15 December',kz:'Ғылым апталығы: жобалар 15 желтоқсанға дейін қабылданады'},text:{ru:'Проекты можно подать куратору или на кафедру естественных наук. Защита пройдёт в актовом зале.',en:'Submit projects to your curator or the science department. Presentations will be in the assembly hall.',kz:'Жобаларды кураторға немесе жаратылыстану кафедрасына тапсыруға болады. Қорғау акт залында өтеді.'}},
+{id:'n1',date:T0-1*DAY,title:{ru:'Неделя науки: приём проектов до 25 декабря',en:'Science week: projects accepted until 25 December',kz:'Ғылым апталығы: жобалар 25 желтоқсанға дейін қабылданады'},text:{ru:'Проекты можно подать куратору или на кафедру естественных наук. Защита пройдёт в актовом зале.',en:'Submit projects to your curator or the science department. Presentations will be in the assembly hall.',kz:'Жобаларды кураторға немесе жаратылыстану кафедрасына тапсыруға болады. Қорғау акт залында өтеді.'}},
 {id:'n2',date:T0-4*DAY,title:{ru:'Расписание кружков на второе полугодие',en:'Club schedule for the second semester',kz:'Екінші жарты жылдықтағы үйірмелер кестесі'},text:{ru:'Робототехника переезжает на вторник и четверг, шахматы остаются по средам.',en:'Robotics moves to Tuesday and Thursday, chess stays on Wednesdays.',kz:'Робототехника сейсенбі мен бейсенбіге ауысады, шахмат сәрсенбіде қалады.'}},
 {id:'n3',date:T0-8*DAY,title:{ru:'Собираем идеи для зимнего концерта',en:'Collecting ideas for the winter concert',kz:'Қысқы концертке идеялар жинаймыз'},text:{ru:'Предложи номер или тему во вкладке «Идеи», категория «Кружки».',en:'Suggest an act or theme on the Ideas tab, category Clubs.',kz:'Нөмір немесе тақырыпты «Идеялар» бетінде, «Үйірмелер» санатында ұсын.'}}
 ];
@@ -493,6 +507,7 @@ function renderStatic(){
   document.documentElement.lang=lang==='kz'?'kk':lang;
   document.title=t('brand');
   $$('[data-i]').forEach(e=>{e.textContent=t(e.dataset.i)});
+  $$('[data-ia]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.ia)));$$('[data-iar]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.iar)));
   $$('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
   const cv=$('#wCat').value;
   $('#wCat').innerHTML=CATS.map(c=>`<option value="${c}">${esc(t('c_'+c))}</option>`).join('');
@@ -551,6 +566,7 @@ function route(){
   $$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   $$('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
   window.scrollTo(0,0);
+  const na=$('#nav a.on'),nv=$('#nav');if(na&&nv.scrollWidth>nv.clientWidth)nv.scrollLeft=Math.max(0,na.offsetLeft-nv.offsetLeft-40);
 }
 addEventListener('hashchange',route);
 
@@ -565,7 +581,7 @@ function openAuth(mode){
     md.innerHTML=`<button class="btn sm x" data-close>${esc(t('close'))}</button><h2>${esc(m.nick)}</h2><p class="sub" style="margin:0">${esc(t('r_'+m.role))}${m.cls?' · '+esc(m.cls):''}</p><label class="tog"><input type="checkbox" id="admTog"${admin?' checked':''}><span><b>${esc(t('admin_mode'))}</b><small>${esc(t('admin_sub'))}</small></span></label><div class="row"><a class="btn" href="#track" data-close>${esc(t('my_link'))}</a><button class="btn" id="logout">${esc(t('logout'))}</button></div>`;
   }else{
     const up=mode==='signup';
-    md.innerHTML=`<button class="btn sm x" data-close>${esc(t('close'))}</button><h2>${esc(up?t('signup_t'):t('login_t'))}</h2><form id="aForm" class="form" novalidate><label class="f"><span>${esc(t('nick'))}</span><input type="text" id="aNick" maxlength="30" autocomplete="username"></label>${up?`<label class="f"><span>${esc(t('role'))}</span><select id="aRole"><option value="student">${esc(t('r_student'))}</option><option value="teacher">${esc(t('r_teacher'))}</option><option value="parent">${esc(t('r_parent'))}</option></select></label><label class="f"><span>${esc(t('cls'))}</span><input type="text" id="aCls" maxlength="10" placeholder="9B"></label>`:''}<label class="f"><span>${esc(t('pass'))}</span><input type="password" id="aPass" autocomplete="${up?'new-password':'current-password'}"></label><p class="err" id="aErr" hidden></p><button class="btn pri" type="submit">${esc(up?t('create'):t('login'))}</button></form><p class="note" style="margin:0">${esc(t('demo_note'))}</p><button class="linkbtn" data-auth="${up?'login':'signup'}">${esc(up?t('to_login'):t('to_signup'))}</button>`;
+    md.innerHTML=`<button class="btn sm x" data-close>${esc(t('close'))}</button><h2>${esc(up?t('signup_t'):t('login_t'))}</h2><form id="aForm" class="form" novalidate><label class="f"><span>${esc(t('nick'))}</span><input type="text" id="aNick" maxlength="30" autocomplete="username"></label>${up?`<label class="f"><span>${esc(t('role'))}</span><select id="aRole"><option value="student">${esc(t('r_student'))}</option><option value="teacher">${esc(t('r_teacher'))}</option><option value="parent">${esc(t('r_parent'))}</option></select></label><label class="f"><span>${esc(t('cls'))}</span><input type="text" id="aCls" maxlength="10" placeholder="9B"></label>`:''}<label class="f"><span>${esc(t('pass'))}</span><input type="password" id="aPass" autocomplete="${up?'new-password':'current-password'}"></label><p class="err" id="aErr" hidden></p><button class="btn pri" type="submit">${esc(up?t('create'):t('login'))}</button></form><button type="button" class="btn" id="demoLogin">${esc(t('demo_login'))}</button><p class="note" style="margin:0">${esc(t('demo_note'))}</p><button class="linkbtn" data-auth="${up?'login':'signup'}">${esc(up?t('to_login'):t('to_signup'))}</button>`;
     md.dataset.mode=mode;
   }
   ov.classList.add('on');
@@ -589,9 +605,10 @@ document.addEventListener('click',e=>{
   if(el.dataset.lang){lang=el.dataset.lang;store.set('gs_lang',lang);renderAll();return}
   if(el.id==='authBtn'){openAuth(me()?'account':'login');return}
   if(el.dataset.auth){openAuth(el.dataset.auth);return}
+  if(el.id==='demoLogin'){let u=users.find(u=>u.nick==='demo');if(!u){u={id:'u_demo',nick:'demo',pass:'demo',role:'student',cls:'9B'};users.push(u)}meId=u.id;save();close();renderAll();return}
   if(el.hasAttribute('data-close')){close();return}
   if(el.id==='logout'){meId=null;admin=false;save();close();renderAll();route();return}
-  if(el.dataset.idea){$('#wForm').querySelector('[value=idea]').checked=true;$('#wCat').value='ideas';showForm()}
+  if(el.dataset.idea){const isI=el.dataset.idea==='1';$('#wForm').querySelector(isI?'[value=idea]':'[value=complaint]').checked=true;$('#wCat').value=isI?'ideas':'study';showForm()}
   if(el.dataset.vote){const m=me();if(!m){openAuth('login');return}
     const p=posts.find(x=>x.id===el.dataset.vote);if(!p)return;const i=p.votes.indexOf(m.id);i<0?p.votes.push(m.id):p.votes.splice(i,1);save();renderHome();renderIdeas();return}
   if(el.dataset.fcat){fCat=el.dataset.fcat;renderIdeas();return}
@@ -655,22 +672,43 @@ function aiPrompt(title,text,kind){
 function aiParse(r){
  if(r&&typeof r==='object'&&!Array.isArray(r)&&!('text' in r&&Object.keys(r).length<=2))return r;
  const s=typeof r==='string'?r:(r&&r.text)||'';const m=s.match(/\{[\s\S]*\}/);if(!m)throw new Error('no json');return JSON.parse(m[0])}
+/* local fallback when AI is not available: keyword hints only, no rewriting */
+const KW={
+ bullying:/булл|травл|дразн|обзыв|оскорб|униж|избива|бьют|побил|угрож|издева|буллинг|қорла|bull|teas|insult|threat|beat|harass/i,
+ food:/еда|ед[уы]|столов|завтрак|обед|ужин|питан|кормят|порц|асхана|тамақ|food|canteen|lunch|breakfast|meal/i,
+ building:/туалет|кран|протека|теч[её]т|холодн|жарко|окн|двер|розет|убор|гряз|мусор|сломал|слома|дәретхана|кран|салқын|toilet|leak|broken|dirty|cold|window|door|socket/i,
+ clubs:/кружок|кружк|секци|клуб|робототех|шахмат|үйірме|club|chess|robotics/i,
+ study:/урок|оценк|экзамен|домашн|задани|учител|расписан|сабақ|баға|емтихан|lesson|grade|exam|homework|teacher|schedule/i,
+ ideas:/предлага|идея|давайте|хорошо бы|было бы|ұсын|идея|suggest|idea|could we|would be great/i};
+const KW_URGENT=/суицид|покончить|не хочу жить|убить себя|режу себя|порезать|самоповрежд|избил|избивают|угрожают убить|нож|өзімді өлтір|өмір сүргім келмейді|suicid|kill myself|hurt myself|self-harm|knife/i;
+const KW_MED=/болит|плохо себя|температур|тошнит|голова|травм|ауырады|hurt|sick|fever|headache|injur/i;
+function aiLocal(text,kind){
+ const urgent=KW_URGENT.test(text);let cat=null;
+ for(const c of ['bullying','food','building','clubs','study','ideas'])if(KW[c].test(text)){cat=c;break}
+ if(kind==='idea'&&cat!=='bullying')cat=cat&&cat!=='ideas'?cat:'ideas';
+ const where=[];if(cat==='bullying')where.push('psych','curator');if(KW_MED.test(text))where.push('med');if(cat==='study')where.push('teachers','curator');if(cat==='building'||cat==='food')where.push('curator');
+ if(!where.length)where.push('curator');
+ return {category:cat,title:'',calm:'',where:[...new Set(where)].slice(0,3),urgent,off_topic:false,local:true}}
+const withTimeout=(pr,ms)=>Promise.race([pr,new Promise((_,rej)=>setTimeout(()=>rej({code:'timeout'}),ms))]);
 async function aiHelp(){
  const title=$('#wTitle').value.trim(),text=$('#wText').value.trim();
  if(text.replace(/\s+/g,' ').length<15){aiMsg('ai_short','err');return}
  const run=++aiRun;const btn=$('#aiBtn');btn.disabled=true;aiMsg('ai_busy','ai-busy');
+ const kind=$('#wForm').querySelector('[name=kind]:checked').value;
+ const fallback=()=>{if(run!==aiRun)return;aiShow(aiLocal(title+' '+text,kind),text)};
  try{
-  const sample=window.claude?await window.claude.use('sample'):null;
+  let sample=null;
+  try{sample=window.claude&&window.claude.use?await withTimeout(window.claude.use('sample'),15000):null}catch(e0){sample=null}
   if(run!==aiRun)return;
-  if(!sample){aiMsg('ai_na');return}
-  const kind=$('#wForm').querySelector('[name=kind]:checked').value;
+  if(!sample){fallback();return}
   const prompt=aiPrompt(title.slice(0,200),text.slice(0,2000),kind);
   let r;
-  try{r=sample.json?await sample.json(prompt,{modelTier:'quick'}):null;r=aiParse(r)}
-  catch(e1){if(e1&&e1.code==='not_granted'||e1&&e1.code==='rate_limited')throw e1;r=aiParse(await sample(prompt,{modelTier:'quick'}))}
+  try{r=sample.json?await withTimeout(sample.json(prompt,{modelTier:'quick'}),45000):null;r=aiParse(r)}
+  catch(e1){if(e1&&(e1.code==='not_granted'||e1.code==='rate_limited'||e1.code==='timeout'))throw e1;r=aiParse(await withTimeout(sample(prompt,{modelTier:'quick'}),45000))}
   if(run!==aiRun)return;
+  if(!r||typeof r!=='object')throw new Error('bad');
   aiShow(r,text);
- }catch(e){if(run!==aiRun)return;aiMsg(e&&e.code==='not_granted'?'ai_na':'ai_fail')}
+ }catch(e){fallback()}
  finally{if(run===aiRun)btn.disabled=false}
 }
 function aiShow(r,orig){
@@ -682,6 +720,7 @@ function aiShow(r,orig){
  if(cat==='bullying'){['psych','150'].forEach(k=>{if(!where.includes(k))where.push(k)})}
  if(r.urgent)o.append(el('div','urgent',t('ai_urgent')));
  if(r.off_topic){o.append(el('p','note',t('ai_off')));o.append(el('p','ai-dis',t('ai_dis')));return}
+ if(r.local)o.append(el('p','note',t('ai_local')));
  if(cat){const d=el('div');d.append(el('h4',null,t('ai_cat')));const row=el('div','row');row.append(el('span','chip',t('c_'+cat)));
   const tt=String(r.title||'').slice(0,120);if(tt)row.append(el('span',null,'«'+tt+'»'));
   const b=el('button','btn sm',t('ai_use_cat'));b.type='button';b.onclick=()=>{$('#wCat').value=cat;if(tt&&!$('#wTitle').value.trim())$('#wTitle').value=tt;if(cat==='ideas'){$('#wForm').querySelector('[name=kind][value=idea]').checked=true;$('#wCat').value='ideas'}b.disabled=true};
@@ -693,7 +732,7 @@ function aiShow(r,orig){
   row.append(b);d.append(row);o.append(d)}
  if(where.length){const d=el('div');d.append(el('h4',null,t('ai_where')));const ul=el('ul');where.forEach(k=>ul.append(el('li',null,t('ai_x_'+k))));d.append(ul);
   const a=el('a',null,t('nav_contacts'));a.href='#contacts';d.append(a);o.append(d)}
- o.append(el('p','ai-dis',t('ai_dis')));
+ if(!r.local)o.append(el('p','ai-dis',t('ai_dis')));
 }
 $('#aiBtn').addEventListener('click',aiHelp);
 
